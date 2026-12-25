@@ -591,7 +591,7 @@
   </style>
   
 </head>
-<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0"><div style="position:fixed;z-index:2147483647;top:0;left:0;right:0;background:#92400e;color:white;padding:5px 10px;text-align:center;font:600 11px system-ui;pointer-events:none">Тестовая витрина / Сынақ нұсқасы. Вход, заказы и оплата отключены.</div>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0"><div style="position:fixed;z-index:2147483647;top:0;left:0;right:0;background:#92400e;color:white;padding:5px 10px;text-align:center;font:600 11px system-ui;pointer-events:none">ДЕМО / СЫНАҚ. Все заказы и суммы вымышлены.</div>
 
   <!-- Desktop-only gate (shown strictly when viewport width < 1024px) -->
   <div id="desktopOnlyGate" role="alert">
@@ -684,9 +684,9 @@
         </p>
         <div class="space-y-1.5 text-xs bg-[var(--content)] border border-[var(--card-border)] rounded-xl p-2.5">
           <div class="flex justify-between gap-2"><span class="font-bold">ИП БАТЫРХАН</span><span class="text-amber-600 font-semibold">ҚҚС-сыз</span></div>
-          <div class="text-[var(--muted-foreground)] font-mono">ИИН/БИН: 990524400862</div>
+          <div class="text-[var(--muted-foreground)] font-mono">ИИН/БИН: 000000000000</div>
           <div class="pt-1.5 border-t border-[var(--border)] flex justify-between gap-2"><span class="font-bold">ТОО «Electicity SHYM»</span><span class="text-blue-600 font-semibold">ҚҚС 16%</span></div>
-          <div class="text-[var(--muted-foreground)] font-mono">БИН: 231240012624</div>
+          <div class="text-[var(--muted-foreground)] font-mono">БИН: 000000000001</div>
         </div>
         <div class="text-xs text-[var(--muted-foreground)]">
           Тек рұқсаты бар қызметкерлерге (авторизациямен).
@@ -796,8 +796,8 @@ const ENTITIES = {
     id: 'ip',
     short: 'ИП',
     name: 'ИП БАТЫРХАН',
-    bin: '990524400862',
-    iban: 'KZ69 722S 0000 3719 6548',
+    bin: '000000000000',
+    iban: 'DEMO — не для оплаты',
     bik: 'CASPKZKA',
     bank: 'АО "Kaspi Bank"',
     kbe: '19',
@@ -809,8 +809,8 @@ const ENTITIES = {
     id: 'too',
     short: 'ТОО',
     name: 'ТОО «Electicity SHYM»',
-    bin: '231240012624',
-    iban: 'KZ74 8562 2031 3488 6649',
+    bin: '000000000001',
+    iban: 'DEMO — не для оплаты',
     bik: 'KCJBKZKX',
     bank: 'АО «БанкЦентрКредит»',
     kbe: '17',
@@ -820,11 +820,7 @@ const ENTITIES = {
   }
 };
 
-const COURIERS = [
-  { id: 'c1', name: 'Әлібек Нұрланұлы', phone: '+7 (707) 312-44-10', vehicle: 'Hyundai Porter • 742 ZMA 17' },
-  { id: 'c2', name: 'Бекзат Әлімов', phone: '+7 (705) 821-33-90', vehicle: 'Lada Largus • 518 KTA 17' },
-  { id: 'c3', name: 'Нұрдәулет Сәбит', phone: '+7 (701) 664-18-55', vehicle: 'Gazelle Next • 219 BKA 17' }
-];
+const COURIERS = [{id:'c1',name:'Демо курьер 1',phone:'',vehicle:'Демо авто'},{id:'c2',name:'Демо курьер 2',phone:'',vehicle:'Демо авто'},{id:'c3',name:'Демо курьер 3',phone:'',vehicle:'Демо авто'}];
 
 const I18N = {
   kk: {
@@ -920,42 +916,10 @@ const I18N = {
 };
 
 const SEED_ORDERS = [
-  {
-    id: 'ZB-48315', sellerId: 'too', statusIndex: -1, paymentStatus: 'awaiting_payment', date: '24.12.2026 11:48',
-    buyer: 'ТОО «Оңтүстік Құрылыс»', companyBin: '200540012345', companyIban: 'KZ12 6010 1110 0023 4567',
-    phone: '+7 (701) 442-18-09',
-    address: 'Қаратау ауд., Шымсити, 28-құрылыс', payMethod: 'invoice', payLabel: 'Шот / ЭСФ (200540012345)',
-    total: 184500, itemsText: 'Цемент М400 ×40, Knauf ГКЛ ×20, Кабель 3×2.5 ×1',
-    courierId: 'c3'
-  },
-  {
-    id: 'ZB-48290', sellerId: 'ip', statusIndex: 0, date: '24.12.2026 11:32',
-    buyer: 'Ерлан Қайратұлы', phone: '+7 (775) 890-12-34',
-    address: 'Абай ауд., Нұрсат ш/а, 19-үй, 42-п.', payMethod: 'qr', payLabel: 'Kaspi QR',
-    total: 42300, itemsText: 'Кабель ВВГнг 3×2.5 ×1, Easy9 16A ×2, Valena ×1',
-    courierId: 'c1'
-  },
-  {
-    id: 'ZB-48102', sellerId: 'ip', statusIndex: 2, date: '24.12.2026 11:20',
-    buyer: 'Арман Сейітов', phone: '+7 (701) 555-01-42',
-    address: 'Абай ауд., Нұрсат ш/а, 14-үй, 38-п.', payMethod: 'card', payLabel: 'Kaspi Gold •••• 4821',
-    total: 32800, itemsText: 'Сайман есептегіш ×1, AlinEX Finish ×4',
-    courierId: 'c1'
-  },
-  {
-    id: 'ZB-47980', sellerId: 'too', statusIndex: 3, date: '24.12.2026 09:40',
-    buyer: 'ИП «Тұран Ремонт»', phone: '+7 (707) 213-66-71',
-    address: 'Тұран ауд., 18-ш/а, 5-үй', payMethod: 'installment', payLabel: '0·0·12 (ТОО)',
-    total: 137400, itemsText: 'Makita HR2470 ×1, Ресанта 5000 ×1',
-    courierId: 'c2'
-  },
-  {
-    id: 'ZB-47855', sellerId: 'ip', statusIndex: 3, date: '23.12.2026 17:15',
-    buyer: 'Гүлнар Болатқызы', phone: '+7 (702) 911-04-55',
-    address: 'Әл-Фараби ауд., Тәуке хан, 65', payMethod: 'cash', payLabel: 'POS / Қолма-қол',
-    total: 24900, itemsText: 'LED төбе шамы 36W ×3, LED прожектор ×1',
-    courierId: 'c2'
-  }
+ {id:'ZB-90001',sellerId:'too',statusIndex:-1,paymentStatus:'awaiting_payment',date:'25.12.2026 10:00',buyer:'Демо ТОО',phone:'',address:'Демо адрес',payMethod:'invoice',payLabel:'Демо-счёт',total:184500,itemsText:'Цемент М400 ×40, Гипсокартон ×20',courierId:'c3'},
+ {id:'ZB-90002',sellerId:'ip',statusIndex:0,paymentStatus:'paid',date:'25.12.2026 10:15',buyer:'Демо покупатель 1',phone:'',address:'Демо адрес',payMethod:'qr',payLabel:'Демо QR',total:42300,itemsText:'Кабель ×1, Автомат ×2',courierId:'c1'},
+ {id:'ZB-90003',sellerId:'ip',statusIndex:2,paymentStatus:'paid',date:'25.12.2026 10:30',buyer:'Демо покупатель 2',phone:'',address:'Демо адрес',payMethod:'card',payLabel:'Демо карта',total:32800,itemsText:'Инструменты ×1',courierId:'c2'},
+ {id:'ZB-90004',sellerId:'too',statusIndex:3,paymentStatus:'paid',date:'25.12.2026 11:00',buyer:'Демо покупатель 3',phone:'',address:'Демо адрес',payMethod:'cash',payLabel:'Демо наличные',total:137400,itemsText:'Перфоратор ×1, Инструменты ×1',courierId:'c2'}
 ];
 
 const SEED_STOCK = [
@@ -989,21 +953,9 @@ let state = {
   stock: loadSellerStock()
 };
 
-function loadSellerOrders() { return []; }
-function loadSellerStock() {
-  try {
-    const raw = localStorage.getItem('zaurbek_seller_stock_v1');
-    if (raw) return JSON.parse(raw);
-  } catch (e) {}
-  return JSON.parse(JSON.stringify(SEED_STOCK));
-}
-function saveSeller() {
-  try {
-    localStorage.setItem('zaurbek_seller_orders_v1', JSON.stringify(state.orders));
-    localStorage.setItem('zaurbek_seller_stock_v1', JSON.stringify(state.stock));
-  } catch (e) {}
-}
-
+function loadSellerOrders(){return JSON.parse(JSON.stringify(SEED_ORDERS));}
+function loadSellerStock(){return JSON.parse(JSON.stringify(SEED_STOCK));}
+function saveSeller(){} // Preview state is memory-only.
 
 // ====== STRICT SELLER AUTH & ACCESS CONTROL ======
 const SELLER_AUTH_SESSION_KEY = 'zaurbek_seller_session_v1';
@@ -1013,16 +965,7 @@ const SELLER_TOKEN_KEY = 'zaurbek_seller_token';
 const SELLER_INACTIVITY_MS = 30 * 60 * 1000;
 
 // Default owner account (salted SHA-256 only — NO plaintext PIN stored in app!)
-const DEFAULT_SELLER_ACCESS = [
-  {
-    phone: '+77024233940',
-    name: 'Бас әкімші (Заурбек)',
-    role: 'admin',
-    salt: '864505520ba6012f3dd3da25',
-    pinHash: 'b50617192dbcc860956aab33a0990fe25c11eb9169eaf3cf6b1b8890bb068716',
-    active: true
-  }
-];
+const DEFAULT_SELLER_ACCESS = [];
 
 function normSellerPhone(raw) {
   let d = String(raw || '').replace(/\D/g, '');
@@ -1126,54 +1069,15 @@ function saveLocalAllowlist(list) {
   try { localStorage.setItem(SELLER_AUTH_ALLOWLIST_KEY, JSON.stringify(list)); } catch (e) {}
 }
 
-function getSellerToken() {
-  try { return (localStorage.getItem(SELLER_TOKEN_KEY) || '').trim(); } catch (e) { return ''; }
-}
-function getSellerSession() {
-  try {
-    const raw = localStorage.getItem(SELLER_AUTH_SESSION_KEY);
-    if (!raw) return null;
-    const s = JSON.parse(raw);
-    if (!s || !s.phone) return null;
-    if (s.lastActive && Date.now() - s.lastActive > SELLER_INACTIVITY_MS) {
-      clearSellerSession();
-      return null;
-    }
-    return s;
-  } catch (e) { return null; }
-}
-function saveSellerSession(s) {
-  try { localStorage.setItem(SELLER_AUTH_SESSION_KEY, JSON.stringify({ ...s, lastActive: Date.now() })); } catch (e) {}
-}
-function clearSellerSession() {
-  try {
-    localStorage.removeItem(SELLER_AUTH_SESSION_KEY);
-    localStorage.removeItem(SELLER_TOKEN_KEY);
-  } catch (e) {}
-}
-function isSellerAuthed() { return false;
-  const s = getSellerSession();
-  if (!s) return false;
-  if (getSellerApiBase() && !getSellerToken() && !getSellerApiKey()) return false;
-  return true;
-}
+// Public, isolated preview only. No authenticated identity or backend.
+function getSellerToken(){return '';}
+function getSellerSession(){return {name:'Демонстрация / Сынақ',phone:'',role:'manager'};}
+function saveSellerSession(){}
+function clearSellerSession(){}
+function isSellerAuthed(){return true;}
 
 let _lastActivityTouch = 0;
-function touchSellerActivity() {
-  if (!isSellerAuthed()) return;
-  const now = Date.now();
-  if (now - _lastActivityTouch < 15000) return;
-  _lastActivityTouch = now;
-  const s = getSellerSession();
-  if (s) { s.lastActive = now; try { localStorage.setItem(SELLER_AUTH_SESSION_KEY, JSON.stringify(s)); } catch (e) {} }
-}
-['pointerdown', 'keydown', 'touchstart'].forEach(ev => document.addEventListener(ev, touchSellerActivity, { passive: true }));
-setInterval(() => {
-  const s = getSellerSession();
-  if (!s && document.getElementById('appShell')?.style.display !== 'none') {
-    lockSellerApp(state.lang === 'kk' ? 'Әрекетсіздікке байланысты сессия жабылды' : 'Сессия закрыта из-за неактивности');
-  }
-}, 60000);
+function touchSellerActivity(){}
 
 function getLockoutState() {
   try { return JSON.parse(localStorage.getItem(SELLER_AUTH_LOCK_KEY) || '{"fails":0,"until":0}'); } catch (e) { return { fails: 0, until: 0 }; }
@@ -1265,93 +1169,9 @@ function unlockSellerApp() {
   }
 }
 
-async function submitSellerLogin(e) {
- if(e)e.preventDefault(); setAuthError("Тестовая витрина / Сынақ нұсқасы. Вход, заказы и оплата отключены."); return;
-  if (e && e.preventDefault) e.preventDefault();
-  const kk = state.lang !== 'ru';
-  const rem = getAuthRemainingLockSec();
-  if (rem > 0) {
-    setAuthError(kk ? `Тым көп қате әрекет! ${rem} секунд күтіңіз.` : `Слишком много попыток! Подождите ${rem} сек.`);
-    return;
-  }
+async function submitSellerLogin(e){if(e)e.preventDefault();unlockSellerApp();}
 
-  const srvVal = (document.getElementById('authServerUrl')?.value || '').trim().replace(/\/+$/, '');
-  if (srvVal) { try { localStorage.setItem('zaurbek_api_base', srvVal); } catch (err) {} }
-  const base = getSellerApiBase();
-
-  const phone = normSellerPhone(document.getElementById('authPhoneInput')?.value || '');
-  const pass = String(document.getElementById('authPassInput')?.value || '').trim();
-  if (!phone) {
-    setAuthError(kk ? 'Телефон нөмірін +7 (7XX) XXX-XX-XX форматында енгізіңіз' : 'Введите номер телефона в формате +7 (7XX) XXX-XX-XX');
-    return;
-  }
-  if (!pass) {
-    setAuthError(kk ? 'PIN / құпиясөз енгізіңіз' : 'Введите PIN / пароль');
-    return;
-  }
-
-  const btn = document.getElementById('authSubmitBtn');
-  if (btn) { btn.disabled = true; btn.textContent = kk ? 'Тексерілуде...' : 'Проверка...'; }
-
-  try {
-    // STRICT ONLINE MODE: when backend URL is configured, NO local fallback!
-    if (base) {
-      const r = await fetch(base + '/api/seller/login', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ phone, password: pass }),
-        signal: AbortSignal.timeout(8000),
-      });
-      const j = await r.json().catch(() => ({}));
-      if (!r.ok || !j.sellerToken) {
-        const st = getLockoutState();
-        const nf = (st.fails || 0) + 1;
-        setLockoutState(nf >= 5 ? { fails: 0, until: Date.now() + 60000 } : { fails: nf, until: 0 });
-        setAuthError(j.error || (kk ? 'Кіру рұқсаты жоқ немесе қате құпиясөз' : 'Нет доступа или неверный пароль'));
-        return;
-      }
-      setLockoutState({ fails: 0, until: 0 });
-      try { localStorage.setItem(SELLER_TOKEN_KEY, j.sellerToken); } catch (err) {}
-      saveSellerSession({ ...j.sellerUser, mode: 'online' });
-      unlockSellerApp();
-      showToast(kk ? `Қош келдіңіз, ${j.sellerUser.name || j.sellerUser.phone}!` : `Добро пожаловать, ${j.sellerUser.name || j.sellerUser.phone}!`);
-      return;
-    }
-
-    // OFFLINE / DEMO ALLOWLIST MODE (salted SHA-256 verification)
-    const list = getLocalAllowlist();
-    const user = list.find(u => normSellerPhone(u.phone) === phone && u.active !== false);
-    let ok = false;
-    if (user && user.salt && user.pinHash) {
-      const h = await hashPinSalted(user.salt, pass);
-      ok = (h === user.pinHash);
-    }
-    if (!ok) {
-      const st = getLockoutState();
-      const nf = (st.fails || 0) + 1;
-      if (nf >= 5) {
-        setLockoutState({ fails: 0, until: Date.now() + 60000 });
-        setAuthError(kk ? '5 қате әрекет! 60 секундқа бұғатталды.' : '5 неверных попыток! Блокировка на 60 сек.');
-      } else {
-        setLockoutState({ fails: nf, until: 0 });
-        setAuthError(kk
-          ? `Қате телефон немесе PIN (${nf}/5). Бұл нөмірге доступ жоқ болуы мүмкін.`
-          : `Неверный номер или PIN (${nf}/5). Возможно, у номера нет доступа.`);
-      }
-      return;
-    }
-    setLockoutState({ fails: 0, until: 0 });
-    saveSellerSession({ phone: user.phone, name: user.name || user.phone, role: user.role === 'admin' ? 'admin' : 'manager', mode: 'local' });
-    unlockSellerApp();
-    showToast(kk ? `Қош келдіңіз, ${user.name || user.phone}!` : `Добро пожаловать, ${user.name || user.phone}!`);
-  } catch (err) {
-    setAuthError(kk ? 'Серверге байланыс жоқ. Интернетті немесе URL тексеріңіз.' : 'Нет связи с сервером. Проверьте интернет или URL.');
-  } finally {
-    if (btn) { btn.disabled = false; btn.textContent = kk ? '🔐 Кіру' : '🔐 Войти'; }
-  }
-}
-
-async function sellerLogout() {
+async function sellerLogout() { switchTab('dash'); return;
   const base = getSellerApiBase();
   const tok = getSellerToken();
   if (base && tok) {
@@ -1478,7 +1298,7 @@ function getSellerApiBase() { return ''; }
 function getSellerApiKey(){return '';}
 function getSellerHeaders(){return {};}
 function hasSellerServerAuth(){return false;}
-function saveSellerServerConfig(){showToast("Тестовая витрина / Сынақ нұсқасы. Вход, заказы и оплата отключены.");}
+function saveSellerServerConfig(){showToast("ДЕМО / СЫНАҚ. Все заказы и суммы вымышлены.");}
 async function testSellerServer() {
   const base = getSellerApiBase();
   if (!base) { showToast('Демо режим (локалды)'); render(); return; }
@@ -1586,56 +1406,17 @@ function buildSellerInvObj(o) {
     accessToken: ''
   };
 }
-function printSellerInvoice(id) {
+function printSellerInvoice(id) { showToast('Демо: документы отключены'); return;
   const o = state.orders.find(x => x.id === id);
   if (o) zbPrintInvoicePdf(buildSellerInvObj(o));
 }
-function downloadSellerInvoice(id) {
+function downloadSellerInvoice(id) { showToast('Демо: документы отключены'); return;
   const o = state.orders.find(x => x.id === id);
   if (o) zbDownloadInvoiceFile(buildSellerInvObj(o));
 }
 setInterval(() => { if (isSellerAuthed() && hasSellerServerAuth()) syncOrdersFromServer(false); }, 10000);
 
-function syncFromBuyer(notify = false) {
-  if (!isSellerAuthed()) return;
-  if (hasSellerServerAuth()) { syncOrdersFromServer(notify); return; }
-  try {
-    const raw = localStorage.getItem('zaurbek_ecosystem_v1');
-    if (raw) {
-      const bState = JSON.parse(raw);
-      if (bState && Array.isArray(bState.orders)) {
-        let added = 0;
-        bState.orders.forEach(bo => {
-          if (!state.orders.some(so => so.id === bo.id)) {
-            state.orders.unshift({
-              id: bo.id,
-              sellerId: bo.sellerId || 'ip',
-              statusIndex: typeof bo.statusIndex === 'number' ? bo.statusIndex : 0,
-              paymentStatus: bo.paymentStatus || (bo.payMethod === 'invoice' ? 'awaiting_payment' : 'paid'),
-              date: bo.date || '24.12.2026',
-              buyer: bo.companyName || 'Онлайн сатып алушы',
-              companyBin: bo.companyBin || '',
-              companyIban: bo.companyIban || '',
-              phone: bo.phone || '+7 (701) 555-01-42',
-              address: bo.address || 'Шымкент',
-              payMethod: bo.payMethod || 'card',
-              payLabel: bo.payLabel || 'Kaspi Gold',
-              total: bo.total || 0,
-              itemsText: (bo.items || []).map(i => `${i.productId} ×${i.qty}`).join(', '),
-              courierId: 'c1'
-            });
-            added++;
-          }
-        });
-        if (added > 0) saveSeller();
-        if (notify) showToast(added > 0 ? `+${added} жаңа тапсырыс!` : t('synced'));
-      }
-    } else if (notify) {
-      showToast(t('synced'));
-    }
-  } catch (e) {}
-  render();
-}
+function syncFromBuyer(notify=false){if(notify)showToast('Демо: синхронизация отключена');render();}
 
 function t(k) { return (I18N[state.lang] && I18N[state.lang][k]) || I18N.kk[k] || k; }
 function fmt(n) { return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' ₸'; }
@@ -2082,7 +1863,7 @@ function renderStore() {
         <div class="bg-[var(--content)] border border-[var(--card-border)] rounded-xl p-2.5 flex items-center justify-between gap-2">
           <div class="min-w-0">
             <div class="font-bold truncate">${escAttr(sess?.name || '')}</div>
-            <div class="font-mono text-[11px] text-[var(--muted-foreground)]">${escAttr(fmtSellerPhone(sess?.phone || ''))} • ${isOnline ? 'Online API' : 'Local PIN'}</div>
+            <div class="font-mono text-[11px] text-[var(--muted-foreground)]">${escAttr(fmtSellerPhone(sess?.phone || ''))} • ${isOnline ? 'Online API' : 'Демо без входа'}</div>
           </div>
           <button onclick="sellerLogout()" class="shrink-0 px-3 py-1.5 rounded-lg bg-red-50 border border-red-200 text-red-600 font-bold">🔒 ${isKk ? 'Шығу' : 'Выйти'}</button>
         </div>
@@ -2190,7 +1971,7 @@ function switchTab(tab) { if (state.tab === tab) { scrollAppToTop(); return; } s
 function setEntity(ent) { state.entity = ent; render(); }
 function toggleLang() { state.lang = state.lang === 'kk' ? 'ru' : 'kk'; render(); }
 
-async function confirmMoneyReceived(id) {
+async function confirmMoneyReceived(id) { showToast('Демо: подтверждение реальной оплаты отключено'); return;
   const o = state.orders.find(x => x.id === id);
   if (!o) return;
   const base = getSellerApiBase();
@@ -2212,7 +1993,7 @@ async function confirmMoneyReceived(id) {
   showToast(state.lang === 'kk' ? `✓ Ақша түсті! #${o.id} жинауға жіберілді` : `✓ Оплата получена! #${o.id} в сборке`);
 }
 
-async function advanceOrder(id) {
+async function advanceOrder(id) { showToast('Демо: изменение заказов отключено'); return;
   const o = state.orders.find(x => x.id === id);
   if (!o || o.statusIndex >= 3) return;
   if (o.paymentStatus === 'awaiting_payment' || o.statusIndex < 0) { showToast(state.lang === 'kk' ? 'Алдымен «Ақша түсті» батырмасын басыңыз!' : 'Сначала подтвердите оплату!'); return; }
